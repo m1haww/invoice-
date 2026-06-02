@@ -1,0 +1,184 @@
+/* Localizable.strings — Українська */
+
+// MARK: - Common
+"common.cancel" = "Скасувати";
+"common.save" = "Зберегти";
+"common.done" = "Готово";
+"common.clear" = "Очистити";
+"common.none" = "Немає";
+"common.ok" = "OK";
+"common.delete" = "Видалити";
+
+// MARK: - Tab Bar
+"tab.invoices" = "Рахунки";
+"tab.clients" = "Клієнти";
+"tab.currency" = "Валюта";
+"tab.business" = "Бізнес";
+
+// MARK: - Onboarding
+"onboarding.slide1.title" = "Створюйте професійні рахунки";
+"onboarding.slide1.subtitle" = "Генеруйте красиві рахунки за секунди за допомогою зручного інструменту для малого бізнесу.";
+"onboarding.slide2.title" = "Керуйте клієнтами";
+"onboarding.slide2.subtitle" = "Зберігайте інформацію про всіх клієнтів та їхні контактні дані в одному зручному місці.";
+"onboarding.slide3.title" = "Відстежуйте свій бізнес";
+"onboarding.slide3.subtitle" = "Контролюйте доходи, відстежуйте платежі та розвивайте бізнес із детальною аналітикою.";
+"onboarding.button.next" = "Далі";
+"onboarding.button.getstarted" = "Почати";
+"onboarding.button.skip" = "Пропустити";
+
+// MARK: - Invoices List
+"invoices.title" = "Рахунки";
+"invoices.count" = "Всього: %lld";
+"invoices.stat.paid" = "Оплачено";
+"invoices.stat.unpaid" = "Не оплачено";
+"invoices.empty.title" = "Рахунків поки немає";
+"invoices.empty.subtitle" = "Натисніть «Створити рахунок», щоб почати.";
+"invoices.button.create" = "Створити рахунок";
+
+// MARK: - Invoice Detail
+"invoice.detail.notfound" = "Рахунок не знайдено";
+"invoice.detail.delete.title" = "Видалити рахунок?";
+"invoice.detail.action.share" = "Поділитися";
+"invoice.detail.action.print" = "Друк";
+"invoice.detail.action.edit" = "Редагувати";
+"invoice.detail.action.markpaid" = "Позначити оплаченим";
+"invoice.detail.action.paid" = "Оплачено";
+"invoice.detail.header" = "РАХУНОК";
+"invoice.detail.billto" = "Одержувач";
+"invoice.detail.number" = "Рахунок №";
+"invoice.detail.issued" = "Виставлено %@";
+"invoice.detail.col.description" = "Опис";
+"invoice.detail.col.price" = "Ціна";
+"invoice.detail.col.qty" = "К-сть";
+"invoice.detail.col.amount" = "Сума";
+"invoice.detail.subtotal" = "Підсумок";
+"invoice.detail.discount" = "Знижка";
+"invoice.detail.tax" = "Податок (%@%%)";
+"invoice.detail.total" = "Разом";
+"invoice.detail.send" = "Надіслати рахунок";
+
+// MARK: - Create / Edit Invoice
+"invoice.edit.section.info" = "ІНФОРМАЦІЯ ПРО РАХУНОК";
+"invoice.edit.section.items" = "ПОЗИЦІЇ";
+"invoice.edit.section.summary" = "ПІДСУМОК";
+"invoice.edit.field.number" = "Номер";
+"invoice.edit.field.issued" = "Дата виставлення";
+"invoice.edit.field.due" = "Термін оплати";
+"invoice.edit.field.due.none" = "Без терміну оплати";
+"invoice.edit.field.currency" = "Валюта";
+"invoice.edit.field.client" = "Клієнт";
+"invoice.edit.field.client.unknown" = "Невідомо";
+"invoice.edit.field.subtotal" = "Підсумок";
+"invoice.edit.field.discount" = "Знижка";
+"invoice.edit.field.tax" = "Податок";
+"invoice.edit.field.total" = "Разом";
+"invoice.edit.button.additem" = "Додати позицію";
+"invoice.edit.button.create" = "Створити рахунок";
+"invoice.edit.button.save" = "Зберегти рахунок";
+"invoice.edit.title.new" = "Новий рахунок";
+"invoice.edit.title.edit" = "Редагувати рахунок";
+
+// MARK: - Item Editor
+"item.editor.title.new" = "Нова позиція";
+"item.editor.title.edit" = "Редагувати позицію";
+"item.editor.field.description" = "Опис";
+"item.editor.field.quantity" = "Кількість";
+"item.editor.field.price" = "Ціна";
+"item.editor.button.delete" = "Видалити позицію";
+
+// MARK: - Invoice Status
+"status.unpaid" = "НЕ ОПЛАЧЕНО";
+"status.paid" = "ОПЛАЧЕНО";
+"status.overdue" = "ПРОСТРОЧЕНО";
+
+// MARK: - Clients
+"clients.title" = "Клієнти";
+"clients.count" = "Всього: %lld";
+"clients.search.placeholder" = "Пошук клієнтів...";
+"clients.empty.title" = "Клієнтів поки немає";
+"clients.empty.subtitle" = "Натисніть +, щоб додати першого клієнта.";
+"clients.nomatches.title" = "Нічого не знайдено";
+"clients.nomatches.subtitle" = "Спробуйте інше ім'я.";
+"clients.form.section.name" = "Ім'я";
+"clients.form.section.contact" = "Контакти";
+"clients.form.field.name" = "Ім'я клієнта";
+"clients.form.field.email" = "Email";
+"clients.form.field.phone" = "Телефон";
+"clients.form.field.address" = "Адреса";
+"clients.form.button.delete" = "Видалити клієнта";
+"clients.title.new" = "Новий клієнт";
+"clients.title.edit" = "Редагувати клієнта";
+
+// MARK: - Client Picker
+"client.picker.title" = "Клієнт";
+
+// MARK: - Currency
+"currency.title" = "Валюти";
+"currency.subtitle" = "%lld валют з усього світу";
+"currency.search.placeholder" = "Пошук валют...";
+"currency.picker.title" = "Валюта";
+"currency.region.americas" = "АМЕРИКА";
+"currency.region.asia" = "АЗІЙСЬКІ ВАЛЮТИ";
+"currency.region.europe" = "ЄВРОПЕЙСЬКІ ВАЛЮТИ";
+"currency.region.other" = "ІНШІ";
+
+// MARK: - Business
+"business.title" = "Бізнес";
+"business.user.fallback" = "Користувач";
+"business.unlock.title" = "Розкрийте весь потенціал";
+"business.unlock.subtitle" = "Професійні функції та безліміт рахунків";
+"business.section.info" = "ДАНІ БІЗНЕСУ";
+"business.info.contact" = "Контакт";
+"business.info.phone" = "Телефон";
+"business.info.email" = "E-mail";
+"business.info.address" = "Адреса";
+"business.info.subscription" = "Підписка";
+"business.info.subscription.pro" = "Pro";
+"business.info.subscription.free" = "Безкоштовно";
+"business.button.edit" = "Редагувати бізнес";
+"business.section.legal" = "ПРАВОВА ІНФОРМАЦІЯ";
+"business.legal.privacy" = "Політика конфіденційності";
+"business.legal.terms" = "Умови використання";
+"business.edit.title" = "Редагувати бізнес";
+"business.edit.section.name" = "Назва";
+"business.edit.section.contact" = "Контакти";
+"business.edit.field.name" = "Назва бізнесу";
+"business.edit.field.contact" = "Контактна особа";
+"business.edit.field.phone" = "Телефон";
+"business.edit.field.email" = "E-mail";
+"business.edit.field.address" = "Адреса";
+
+// MARK: - Subscription / Paywall
+"subscription.error.title" = "Щось пішло не так";
+"subscription.button.restore" = "Відновити";
+"subscription.hero.title" = "Оберіть тариф";
+"subscription.hero.subtitle" = "Відкрийте безлімітне виставлення рахунків\nта розвивайте бізнес з Invoicer Pro.";
+"subscription.feature.invoices.title" = "Безліміт рахунків і клієнтів";
+"subscription.feature.invoices.subtitle" = "Без обмежень — виставляйте рахунки скільки завгодно";
+"subscription.feature.currencies.title" = "Рахунки в 27 валютах";
+"subscription.feature.currencies.subtitle" = "Виставляйте рахунки клієнтам по всьому світу";
+"subscription.feature.templates.title" = "Фірмові шаблони Pro";
+"subscription.feature.templates.subtitle" = "Додайте логотип та експортуйте красиві PDF";
+"subscription.feature.tracking.title" = "Відстеження платежів";
+"subscription.feature.tracking.subtitle" = "Знайте, що оплачено, очікується та прострочено";
+"subscription.plan.trial.title" = "3 дні безкоштовно";
+"subscription.plan.trial.badge" = "3 ДНІ БЕЗКОШТОВНО";
+"subscription.plan.trial.subtitle" = "Потім %@/тиж. · скасування будь-коли";
+"subscription.plan.weekly.title" = "Тижневий план";
+"subscription.plan.weekly.subtitle" = "Повний доступ, оплата одразу";
+"subscription.plan.period" = "на тиждень";
+"subscription.plan.popular" = "ПОПУЛЯРНИЙ";
+"subscription.button.trial" = "3 дні безкоштовно →";
+"subscription.button.subscribe" = "Підписатися →";
+"subscription.footer.legal.trial" = "3 дні безкоштовно, потім %@/тиж. Скасування будь-коли.";
+"subscription.footer.legal.weekly" = "%@/тиж. Скасування будь-коли.";
+"subscription.footer.restore" = "Відновити покупки";
+"subscription.footer.terms" = "Умови";
+"subscription.footer.privacy" = "Конфіденційність";
+
+// MARK: - Input Sheets
+"sheet.invoicenumber.title" = "Номер рахунку";
+"sheet.discount.title" = "Знижка";
+"sheet.tax.title" = "Податок";
+"sheet.issued.title" = "Дата виставлення";
+"sheet.due.title" = "Термін оплати";

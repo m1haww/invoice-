@@ -1,0 +1,184 @@
+/* Localizable.strings — Español */
+
+// MARK: - Common
+"common.cancel" = "Cancelar";
+"common.save" = "Guardar";
+"common.done" = "Listo";
+"common.clear" = "Borrar";
+"common.none" = "Ninguno";
+"common.ok" = "OK";
+"common.delete" = "Eliminar";
+
+// MARK: - Tab Bar
+"tab.invoices" = "Facturas";
+"tab.clients" = "Clientes";
+"tab.currency" = "Moneda";
+"tab.business" = "Negocio";
+
+// MARK: - Onboarding
+"onboarding.slide1.title" = "Crea facturas profesionales";
+"onboarding.slide1.subtitle" = "Genera facturas elegantes en segundos con nuestra herramienta diseñada para pequeñas empresas.";
+"onboarding.slide2.title" = "Gestiona tus clientes";
+"onboarding.slide2.subtitle" = "Mantén toda la información de tus clientes y sus datos de contacto en un solo lugar organizado.";
+"onboarding.slide3.title" = "Controla tu negocio";
+"onboarding.slide3.subtitle" = "Monitorea tus ingresos, rastrea pagos y haz crecer tu negocio con análisis detallados.";
+"onboarding.button.next" = "Siguiente";
+"onboarding.button.getstarted" = "Comenzar";
+"onboarding.button.skip" = "Omitir";
+
+// MARK: - Invoices List
+"invoices.title" = "Facturas";
+"invoices.count" = "%lld en total";
+"invoices.stat.paid" = "Pagadas";
+"invoices.stat.unpaid" = "Pendientes";
+"invoices.empty.title" = "Sin facturas aún";
+"invoices.empty.subtitle" = "Toca «Crear factura» para comenzar.";
+"invoices.button.create" = "Crear factura";
+
+// MARK: - Invoice Detail
+"invoice.detail.notfound" = "Factura no encontrada";
+"invoice.detail.delete.title" = "¿Eliminar factura?";
+"invoice.detail.action.share" = "Compartir";
+"invoice.detail.action.print" = "Imprimir";
+"invoice.detail.action.edit" = "Editar";
+"invoice.detail.action.markpaid" = "Marcar pagada";
+"invoice.detail.action.paid" = "Pagada";
+"invoice.detail.header" = "FACTURA";
+"invoice.detail.billto" = "Facturar a";
+"invoice.detail.number" = "Factura N.°";
+"invoice.detail.issued" = "Emitida el %@";
+"invoice.detail.col.description" = "Descripción";
+"invoice.detail.col.price" = "Precio";
+"invoice.detail.col.qty" = "Cant.";
+"invoice.detail.col.amount" = "Importe";
+"invoice.detail.subtotal" = "Subtotal";
+"invoice.detail.discount" = "Descuento";
+"invoice.detail.tax" = "Impuesto (%@%%)";
+"invoice.detail.total" = "Total";
+"invoice.detail.send" = "Enviar factura";
+
+// MARK: - Create / Edit Invoice
+"invoice.edit.section.info" = "DATOS DE LA FACTURA";
+"invoice.edit.section.items" = "ARTÍCULOS";
+"invoice.edit.section.summary" = "RESUMEN";
+"invoice.edit.field.number" = "Número";
+"invoice.edit.field.issued" = "Fecha de emisión";
+"invoice.edit.field.due" = "Fecha de vencimiento";
+"invoice.edit.field.due.none" = "Sin fecha de vencimiento";
+"invoice.edit.field.currency" = "Moneda";
+"invoice.edit.field.client" = "Cliente";
+"invoice.edit.field.client.unknown" = "Desconocido";
+"invoice.edit.field.subtotal" = "Subtotal";
+"invoice.edit.field.discount" = "Descuento";
+"invoice.edit.field.tax" = "Impuesto";
+"invoice.edit.field.total" = "Total";
+"invoice.edit.button.additem" = "Agregar artículo";
+"invoice.edit.button.create" = "Crear factura";
+"invoice.edit.button.save" = "Guardar factura";
+"invoice.edit.title.new" = "Nueva factura";
+"invoice.edit.title.edit" = "Editar factura";
+
+// MARK: - Item Editor
+"item.editor.title.new" = "Nuevo artículo";
+"item.editor.title.edit" = "Editar artículo";
+"item.editor.field.description" = "Descripción";
+"item.editor.field.quantity" = "Cantidad";
+"item.editor.field.price" = "Precio";
+"item.editor.button.delete" = "Eliminar artículo";
+
+// MARK: - Invoice Status
+"status.unpaid" = "PENDIENTE";
+"status.paid" = "PAGADA";
+"status.overdue" = "VENCIDA";
+
+// MARK: - Clients
+"clients.title" = "Clientes";
+"clients.count" = "%lld en total";
+"clients.search.placeholder" = "Buscar clientes...";
+"clients.empty.title" = "Sin clientes aún";
+"clients.empty.subtitle" = "Toca + para agregar tu primer cliente.";
+"clients.nomatches.title" = "Sin resultados";
+"clients.nomatches.subtitle" = "Prueba con otro nombre.";
+"clients.form.section.name" = "Nombre";
+"clients.form.section.contact" = "Contacto";
+"clients.form.field.name" = "Nombre del cliente";
+"clients.form.field.email" = "Correo electrónico";
+"clients.form.field.phone" = "Teléfono";
+"clients.form.field.address" = "Dirección";
+"clients.form.button.delete" = "Eliminar cliente";
+"clients.title.new" = "Nuevo cliente";
+"clients.title.edit" = "Editar cliente";
+
+// MARK: - Client Picker
+"client.picker.title" = "Cliente";
+
+// MARK: - Currency
+"currency.title" = "Monedas";
+"currency.subtitle" = "%lld monedas en todo el mundo";
+"currency.search.placeholder" = "Buscar monedas...";
+"currency.picker.title" = "Moneda";
+"currency.region.americas" = "AMÉRICAS";
+"currency.region.asia" = "MONEDAS ASIÁTICAS";
+"currency.region.europe" = "MONEDAS EUROPEAS";
+"currency.region.other" = "OTRAS";
+
+// MARK: - Business
+"business.title" = "Negocio";
+"business.user.fallback" = "Usuario";
+"business.unlock.title" = "Desbloquea todo el potencial";
+"business.unlock.subtitle" = "Funciones Pro y facturas ilimitadas";
+"business.section.info" = "DATOS DEL NEGOCIO";
+"business.info.contact" = "Contacto";
+"business.info.phone" = "Teléfono";
+"business.info.email" = "Correo electrónico";
+"business.info.address" = "Dirección";
+"business.info.subscription" = "Suscripción";
+"business.info.subscription.pro" = "Pro";
+"business.info.subscription.free" = "Gratis";
+"business.button.edit" = "Editar negocio";
+"business.section.legal" = "LEGAL";
+"business.legal.privacy" = "Política de privacidad";
+"business.legal.terms" = "Términos de uso";
+"business.edit.title" = "Editar negocio";
+"business.edit.section.name" = "Nombre";
+"business.edit.section.contact" = "Contacto";
+"business.edit.field.name" = "Nombre del negocio";
+"business.edit.field.contact" = "Persona de contacto";
+"business.edit.field.phone" = "Teléfono";
+"business.edit.field.email" = "Correo electrónico";
+"business.edit.field.address" = "Dirección";
+
+// MARK: - Subscription / Paywall
+"subscription.error.title" = "Algo salió mal";
+"subscription.button.restore" = "Restaurar";
+"subscription.hero.title" = "Elige tu plan";
+"subscription.hero.subtitle" = "Desbloquea la facturación ilimitada y\nhaz crecer tu negocio con Invoicer Pro.";
+"subscription.feature.invoices.title" = "Facturas y clientes ilimitados";
+"subscription.feature.invoices.subtitle" = "Sin límites — factura tanto como crezcas";
+"subscription.feature.currencies.title" = "Factura en 27 monedas";
+"subscription.feature.currencies.subtitle" = "Cobra a clientes en cualquier parte del mundo";
+"subscription.feature.templates.title" = "Plantillas Pro con tu marca";
+"subscription.feature.templates.subtitle" = "Añade tu logo y exporta PDFs profesionales";
+"subscription.feature.tracking.title" = "Seguimiento de pagos";
+"subscription.feature.tracking.subtitle" = "Sabe qué está pagado, pendiente y vencido";
+"subscription.plan.trial.title" = "3 días gratis";
+"subscription.plan.trial.badge" = "3 DÍAS GRATIS";
+"subscription.plan.trial.subtitle" = "Luego %@/sem. · cancela cuando quieras";
+"subscription.plan.weekly.title" = "Plan semanal";
+"subscription.plan.weekly.subtitle" = "Acceso completo, cobro inmediato";
+"subscription.plan.period" = "por semana";
+"subscription.plan.popular" = "MÁS POPULAR";
+"subscription.button.trial" = "3 días gratis →";
+"subscription.button.subscribe" = "Suscribirse →";
+"subscription.footer.legal.trial" = "3 días gratis, luego %@/sem. Cancela cuando quieras.";
+"subscription.footer.legal.weekly" = "%@/sem. Cancela cuando quieras.";
+"subscription.footer.restore" = "Restaurar compras";
+"subscription.footer.terms" = "Términos";
+"subscription.footer.privacy" = "Privacidad";
+
+// MARK: - Input Sheets
+"sheet.invoicenumber.title" = "Número de factura";
+"sheet.discount.title" = "Descuento";
+"sheet.tax.title" = "Impuesto";
+"sheet.issued.title" = "Fecha de emisión";
+"sheet.due.title" = "Fecha de vencimiento";

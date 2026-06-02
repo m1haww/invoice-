@@ -27,7 +27,7 @@ struct CurrencyListView: View {
                     VStack(alignment: .leading, spacing: 22) {
                         header
 
-                        SearchField(text: $search, placeholder: "Search currencies...")
+                        SearchField(text: $search, placeholder: String(localized: "currency.search.placeholder"))
 
                         ForEach(grouped, id: \.0) { region, items in
                             VStack(alignment: .leading, spacing: 12) {
@@ -51,10 +51,10 @@ struct CurrencyListView: View {
     private var header: some View {
         HStack(alignment: .top) {
             VStack(alignment: .leading, spacing: 4) {
-                Text("Currencies")
+                Text(String(localized: "currency.title"))
                     .font(.system(size: 34, weight: .bold, design: .rounded))
                     .foregroundColor(Theme.primaryText)
-                Text("\(Currency.all.count) supported worldwide")
+                Text(String(format: String(localized: "currency.subtitle"), Currency.all.count))
                     .font(.system(size: 13))
                     .foregroundColor(Theme.secondaryText)
             }
@@ -151,10 +151,8 @@ private struct CurrencyAvatar: View {
                 .fill(CurrencyStyle.gradient(for: currency.region))
                 .frame(width: 44, height: 44)
                 .shadow(color: CurrencyStyle.color(for: currency.region).opacity(0.30), radius: 6, x: 0, y: 3)
-            Text(String(currency.code.prefix(2)))
-                .font(.system(size: 14, weight: .heavy, design: .rounded))
-                .foregroundColor(.white)
-                .tracking(0.5)
+            Text(currency.flag)
+                .font(.system(size: 22))
         }
     }
 }
@@ -211,9 +209,8 @@ struct CurrencyPickerSheet: View {
                                         Circle()
                                             .fill(CurrencyStyle.gradient(for: c.region))
                                             .frame(width: 38, height: 38)
-                                        Text(String(c.code.prefix(2)))
-                                            .font(.system(size: 12, weight: .heavy, design: .rounded))
-                                            .foregroundColor(.white)
+                                        Text(c.flag)
+                                            .font(.system(size: 20))
                                     }
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(c.code)
@@ -253,11 +250,11 @@ struct CurrencyPickerSheet: View {
                     .padding(.vertical, 12)
                 }
             }
-            .navigationTitle("Currency")
+            .navigationTitle(String(localized: "currency.picker.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Cancel") { dismiss() }
+                    Button(String(localized: "common.cancel")) { dismiss() }
                         .foregroundColor(Theme.green)
                 }
             }

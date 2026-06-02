@@ -30,21 +30,21 @@ struct CreateEditInvoiceView: View {
                 Color.white.ignoresSafeArea()
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) {
-                        section(title: "INVOICE INFO") {
+                        section(title: String(localized: "invoice.edit.section.info")) {
                             VStack(spacing: 0) {
-                                pickerRow(label: "Number", value: "#\(draft.number)") { showNumberSheet = true }
+                                pickerRow(label: String(localized: "invoice.edit.field.number"), value: "#\(draft.number)") { showNumberSheet = true }
                                 divider
-                                pickerRow(label: "Issued", value: draft.issued.shortDay) { showIssuedPicker = true }
+                                pickerRow(label: String(localized: "invoice.edit.field.issued"), value: draft.issued.shortDay) { showIssuedPicker = true }
                                 divider
-                                pickerRow(label: "Due", value: draft.due?.shortDay ?? "No Due Date") { showDuePicker = true }
+                                pickerRow(label: String(localized: "invoice.edit.field.due"), value: draft.due?.shortDay ?? String(localized: "invoice.edit.field.due.none")) { showDuePicker = true }
                                 divider
-                                pickerRow(label: "Currency", value: draft.currencyCode) { showCurrencyPicker = true }
+                                pickerRow(label: String(localized: "invoice.edit.field.currency"), value: draft.currencyCode) { showCurrencyPicker = true }
                                 divider
-                                pickerRow(label: "Client", value: store.client(for: draft.clientId)?.name ?? "Unknown") { showClientPicker = true }
+                                pickerRow(label: String(localized: "invoice.edit.field.client"), value: store.client(for: draft.clientId)?.name ?? String(localized: "invoice.edit.field.client.unknown")) { showClientPicker = true }
                             }
                         }
 
-                        section(title: "ITEMS") {
+                        section(title: String(localized: "invoice.edit.section.items")) {
                             VStack(spacing: 0) {
                                 ForEach(draft.items) { item in
                                     Button {
@@ -83,7 +83,7 @@ struct CreateEditInvoiceView: View {
                                                 .font(.system(size: 12, weight: .bold))
                                                 .foregroundColor(.white)
                                         }
-                                        Text("Add new Item")
+                                        Text(String(localized: "invoice.edit.button.additem"))
                                             .font(.system(size: 15, weight: .semibold))
                                             .foregroundColor(Theme.green)
                                         Spacer()
@@ -94,22 +94,22 @@ struct CreateEditInvoiceView: View {
                             }
                         }
 
-                        section(title: "SUMMARY") {
+                        section(title: String(localized: "invoice.edit.section.summary")) {
                             VStack(spacing: 0) {
-                                infoRow(label: "Subtotal", value: draft.subtotal.formattedCurrency(currency.symbol))
+                                infoRow(label: String(localized: "invoice.edit.field.subtotal"), value: draft.subtotal.formattedCurrency(currency.symbol))
                                 divider
                                 Button { showDiscountSheet = true } label: {
-                                    pickerRowContent(label: "Discount", value: draft.discount > 0 ? draft.discount.formattedCurrency(currency.symbol) : "None")
+                                    pickerRowContent(label: String(localized: "invoice.edit.field.discount"), value: draft.discount > 0 ? draft.discount.formattedCurrency(currency.symbol) : String(localized: "common.none"))
                                 }
                                 .buttonStyle(.plain)
                                 divider
                                 Button { showTaxSheet = true } label: {
-                                    pickerRowContent(label: "Tax", value: draft.tax > 0 ? "\(draft.tax.trimmedString)%" : "None")
+                                    pickerRowContent(label: String(localized: "invoice.edit.field.tax"), value: draft.tax > 0 ? "\(draft.tax.trimmedString)%" : String(localized: "common.none"))
                                 }
                                 .buttonStyle(.plain)
                                 divider
                                 HStack {
-                                    Text("Total")
+                                    Text(String(localized: "invoice.edit.field.total"))
                                         .font(.system(size: 18, weight: .heavy, design: .rounded))
                                     Spacer()
                                     Text(draft.total.formattedCurrency(currency.symbol))
@@ -138,13 +138,13 @@ struct CreateEditInvoiceView: View {
                             HStack(spacing: 8) {
                                 Image(systemName: existing == nil ? "checkmark" : "tray.and.arrow.down.fill")
                                     .font(.system(size: 14, weight: .bold))
-                                Text(existing == nil ? "Create Invoice" : "Save Invoice")
+                                Text(existing == nil ? String(localized: "invoice.edit.button.create") : String(localized: "invoice.edit.button.save"))
                             }
                         }
                         .buttonStyle(GreenPillButtonStyle())
                     } else {
                         Button {} label: {
-                            Text("Create Invoice")
+                            Text(String(localized: "invoice.edit.button.create"))
                         }
                         .buttonStyle(PrimaryPillButtonStyle(enabled: false))
                         .disabled(true)
@@ -153,11 +153,11 @@ struct CreateEditInvoiceView: View {
                 .padding(.horizontal, 24)
                 .padding(.bottom, 12)
             }
-            .navigationTitle(existing == nil ? "New Invoice" : "Edit Invoice")
+            .navigationTitle(existing == nil ? String(localized: "invoice.edit.title.new") : String(localized: "invoice.edit.title.edit"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Cancel") { dismiss() }
+                    Button(String(localized: "common.cancel")) { dismiss() }
                 }
             }
             .onAppear {
@@ -185,21 +185,21 @@ struct CreateEditInvoiceView: View {
                 }
             }
             .sheet(isPresented: $showDiscountSheet) {
-                NumberInputSheet(title: "Discount", value: $draft.discount, suffix: currency.symbol)
+                NumberInputSheet(title: String(localized: "sheet.discount.title"), value: $draft.discount, suffix: currency.symbol)
             }
             .sheet(isPresented: $showTaxSheet) {
-                NumberInputSheet(title: "Tax", value: $draft.tax, suffix: "%")
+                NumberInputSheet(title: String(localized: "sheet.tax.title"), value: $draft.tax, suffix: "%")
             }
             .sheet(isPresented: $showIssuedPicker) {
-                DatePickerSheet(title: "Issued", date: Binding(get: { draft.issued }, set: { draft.issued = $0 }))
+                DatePickerSheet(title: String(localized: "sheet.issued.title"), date: Binding(get: { draft.issued }, set: { draft.issued = $0 }))
             }
             .sheet(isPresented: $showDuePicker) {
-                DatePickerSheet(title: "Due", date: Binding(get: { draft.due ?? Date() }, set: { draft.due = $0 }), allowClear: true) {
+                DatePickerSheet(title: String(localized: "sheet.due.title"), date: Binding(get: { draft.due ?? Date() }, set: { draft.due = $0 }), allowClear: true) {
                     draft.due = nil
                 }
             }
             .sheet(isPresented: $showNumberSheet) {
-                IntInputSheet(title: "Invoice Number", value: $draft.number)
+                IntInputSheet(title: String(localized: "sheet.invoicenumber.title"), value: $draft.number)
             }
         }
     }
@@ -265,7 +265,7 @@ struct ClientPickerSheet: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 12) {
-                SearchField(text: $search, placeholder: "Search clients...")
+                SearchField(text: $search, placeholder: String(localized: "clients.search.placeholder"))
                     .padding(.horizontal, 20)
                     .padding(.top, 8)
 
@@ -292,11 +292,11 @@ struct ClientPickerSheet: View {
                 }
                 .listStyle(.plain)
             }
-            .navigationTitle("Client")
+            .navigationTitle(String(localized: "client.picker.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Cancel") { dismiss() }
+                    Button(String(localized: "common.cancel")) { dismiss() }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
@@ -326,10 +326,10 @@ struct ItemEditorSheet: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("Description", text: $name)
-                    TextField("Quantity", text: $quantity)
+                    TextField(String(localized: "item.editor.field.description"), text: $name)
+                    TextField(String(localized: "item.editor.field.quantity"), text: $quantity)
                         .keyboardType(.decimalPad)
-                    TextField("Price", text: $price)
+                    TextField(String(localized: "item.editor.field.price"), text: $price)
                         .keyboardType(.decimalPad)
                 }
                 if item != nil {
@@ -338,19 +338,19 @@ struct ItemEditorSheet: View {
                             onSave(nil)
                             dismiss()
                         } label: {
-                            Text("Delete Item")
+                            Text(String(localized: "item.editor.button.delete"))
                         }
                     }
                 }
             }
-            .navigationTitle(item == nil ? "New Item" : "Edit Item")
+            .navigationTitle(item == nil ? String(localized: "item.editor.title.new") : String(localized: "item.editor.title.edit"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Cancel") { dismiss() }
+                    Button(String(localized: "common.cancel")) { dismiss() }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Save") {
+                    Button(String(localized: "common.save")) {
                         let q = Double(quantity.replacingOccurrences(of: ",", with: ".")) ?? 0
                         let p = Double(price.replacingOccurrences(of: ",", with: ".")) ?? 0
                         var result = item ?? InvoiceItem(name: "", quantity: 0, price: 0)
@@ -394,10 +394,10 @@ struct NumberInputSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Cancel") { dismiss() }
+                    Button(String(localized: "common.cancel")) { dismiss() }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Save") {
+                    Button(String(localized: "common.save")) {
                         value = Double(text.replacingOccurrences(of: ",", with: ".")) ?? 0
                         dismiss()
                     }
@@ -460,11 +460,11 @@ struct DatePickerSheet: View {
                     Button("Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Done") { dismiss() }
+                    Button(String(localized: "common.done")) { dismiss() }
                 }
                 if allowClear {
                     ToolbarItem(placement: .bottomBar) {
-                        Button("Clear") {
+                        Button(String(localized: "common.clear")) {
                             onClear?()
                             dismiss()
                         }

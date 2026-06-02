@@ -7,25 +7,25 @@ struct MainTabView: View {
         TabView(selection: $selection) {
             InvoicesListView()
                 .tabItem {
-                    Label("Invoices", systemImage: "doc.text")
+                    Label(String(localized: "tab.invoices"), systemImage: "doc.text")
                 }
                 .tag(0)
 
             ClientsListView()
                 .tabItem {
-                    Label("Clients", systemImage: "person.2")
+                    Label(String(localized: "tab.clients"), systemImage: "person.2")
                 }
                 .tag(1)
 
             CurrencyListView()
                 .tabItem {
-                    Label("Currency", systemImage: "dollarsign.circle")
+                    Label(String(localized: "tab.currency"), systemImage: "dollarsign.circle")
                 }
                 .tag(2)
 
             BusinessView()
                 .tabItem {
-                    Label("Business", systemImage: "person.crop.square")
+                    Label(String(localized: "tab.business"), systemImage: "person.crop.square")
                 }
                 .tag(3)
         }

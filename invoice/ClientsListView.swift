@@ -19,10 +19,10 @@ struct ClientsListView: View {
                     VStack(alignment: .leading, spacing: 16) {
                         HStack(alignment: .center) {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("Clients")
+                                Text(String(localized: "clients.title"))
                                     .font(.system(size: 34, weight: .bold, design: .rounded))
                                     .foregroundColor(Theme.primaryText)
-                                Text("\(store.clients.count) total")
+                                Text(String(format: String(localized: "clients.count"), store.clients.count))
                                     .font(.system(size: 13))
                                     .foregroundColor(Theme.secondaryText)
                             }
@@ -43,7 +43,7 @@ struct ClientsListView: View {
                         }
                         .padding(.top, 4)
 
-                        SearchField(text: $search, placeholder: "Search clients...")
+                        SearchField(text: $search, placeholder: String(localized: "clients.search.placeholder"))
 
                         if filtered.isEmpty {
                             VStack(spacing: 12) {
@@ -53,10 +53,10 @@ struct ClientsListView: View {
                                         .font(.system(size: 36, weight: .light))
                                         .foregroundColor(Theme.green)
                                 }
-                                Text(search.isEmpty ? "No clients yet" : "No matches")
+                                Text(search.isEmpty ? String(localized: "clients.empty.title") : String(localized: "clients.nomatches.title"))
                                     .font(.system(size: 17, weight: .semibold, design: .rounded))
                                     .foregroundColor(Theme.primaryText)
-                                Text(search.isEmpty ? "Tap + to add your first client." : "Try a different name.")
+                                Text(search.isEmpty ? String(localized: "clients.empty.subtitle") : String(localized: "clients.nomatches.subtitle"))
                                     .font(.system(size: 14))
                                     .foregroundColor(Theme.secondaryText)
                             }
@@ -167,16 +167,16 @@ struct AddEditClientView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Name") {
-                    TextField("Client name", text: $name)
+                Section(String(localized: "clients.form.section.name")) {
+                    TextField(String(localized: "clients.form.field.name"), text: $name)
                 }
-                Section("Contact") {
-                    TextField("Email", text: $email)
+                Section(String(localized: "clients.form.section.contact")) {
+                    TextField(String(localized: "clients.form.field.email"), text: $email)
                         .keyboardType(.emailAddress)
                         .textInputAutocapitalization(.never)
-                    TextField("Phone", text: $phone)
+                    TextField(String(localized: "clients.form.field.phone"), text: $phone)
                         .keyboardType(.phonePad)
-                    TextField("Address", text: $address)
+                    TextField(String(localized: "clients.form.field.address"), text: $address)
                 }
                 if existing != nil {
                     Section {
@@ -186,19 +186,19 @@ struct AddEditClientView: View {
                                 dismiss()
                             }
                         } label: {
-                            Text("Delete Client")
+                            Text(String(localized: "clients.form.button.delete"))
                         }
                     }
                 }
             }
-            .navigationTitle(existing == nil ? "New Client" : "Edit Client")
+            .navigationTitle(existing == nil ? String(localized: "clients.title.new") : String(localized: "clients.title.edit"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Cancel") { dismiss() }
+                    Button(String(localized: "common.cancel")) { dismiss() }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Save") {
+                    Button(String(localized: "common.save")) {
                         var c = existing ?? Client(name: "", email: "", phone: "", address: "")
                         c.name = name
                         c.email = email

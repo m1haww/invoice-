@@ -3,7 +3,6 @@ import SwiftUI
 struct BusinessView: View {
     @EnvironmentObject var store: AppStore
     @State private var showEdit = false
-    @State private var showPro = false
 
     var body: some View {
         NavigationStack {
@@ -11,7 +10,7 @@ struct BusinessView: View {
                 Theme.background.ignoresSafeArea()
                 ScrollView {
                     VStack(alignment: .leading, spacing: 22) {
-                        Text("Business")
+                        Text(String(localized: "business.title"))
                             .font(.system(size: 34, weight: .bold, design: .rounded))
                             .foregroundColor(Theme.primaryText)
                             .padding(.top, 4)
@@ -39,7 +38,7 @@ struct BusinessView: View {
                                 }
                             }
                             VStack(spacing: 2) {
-                                Text(store.business.name.isEmpty ? "User" : store.business.name)
+                                Text(store.business.name.isEmpty ? String(localized: "business.user.fallback") : store.business.name)
                                     .font(.system(size: 24, weight: .bold, design: .rounded))
                                     .foregroundColor(Theme.primaryText)
                                 if !store.business.email.isEmpty {
@@ -53,7 +52,7 @@ struct BusinessView: View {
 
                         if !store.business.isPro {
                             Button {
-                                showPro = true
+                                store.showPaywall = true
                             } label: {
                                 HStack(spacing: 12) {
                                     ZStack {
@@ -63,10 +62,10 @@ struct BusinessView: View {
                                             .font(.system(size: 15, weight: .bold))
                                     }
                                     VStack(alignment: .leading, spacing: 1) {
-                                        Text("Unlock full potential")
+                                        Text(String(localized: "business.unlock.title"))
                                             .font(.system(size: 16, weight: .bold, design: .rounded))
                                             .foregroundColor(.white)
-                                        Text("Pro features and unlimited invoices")
+                                        Text(String(localized: "business.unlock.subtitle"))
                                             .font(.system(size: 11))
                                             .foregroundColor(.white.opacity(0.7))
                                     }
@@ -88,21 +87,21 @@ struct BusinessView: View {
                         }
 
                         VStack(alignment: .leading, spacing: 10) {
-                            SectionHeader(title: "BUSINESS INFO")
+                            SectionHeader(title: String(localized: "business.section.info"))
                             VStack(spacing: 0) {
-                                infoRow(icon: "person.fill", color: Theme.green, label: "Contact", value: valueOrNone(store.business.contact))
+                                infoRow(icon: "person.fill", color: Theme.green, label: String(localized: "business.info.contact"), value: valueOrNone(store.business.contact))
                                 divider
-                                infoRow(icon: "phone.fill", color: Theme.accent, label: "Phone", value: valueOrNone(store.business.phone))
+                                infoRow(icon: "phone.fill", color: Theme.accent, label: String(localized: "business.info.phone"), value: valueOrNone(store.business.phone))
                                 divider
-                                infoRow(icon: "envelope.fill", color: Theme.warning, label: "E-mail", value: valueOrNone(store.business.email))
+                                infoRow(icon: "envelope.fill", color: Theme.warning, label: String(localized: "business.info.email"), value: valueOrNone(store.business.email))
                                 divider
-                                infoRow(icon: "mappin.circle.fill", color: Theme.danger, label: "Address", value: valueOrNone(store.business.address))
+                                infoRow(icon: "mappin.circle.fill", color: Theme.danger, label: String(localized: "business.info.address"), value: valueOrNone(store.business.address))
                                 divider
                                 infoRow(
                                     icon: store.business.isPro ? "crown.fill" : "sparkles",
                                     color: store.business.isPro ? Theme.warning : Theme.green,
-                                    label: "Subscription",
-                                    value: store.business.isPro ? "Pro" : "Free"
+                                    label: String(localized: "business.info.subscription"),
+                                    value: store.business.isPro ? String(localized: "business.info.subscription.pro") : String(localized: "business.info.subscription.free")
                                 )
                             }
                             .card(padding: 0)
@@ -116,7 +115,7 @@ struct BusinessView: View {
                                 HStack(spacing: 8) {
                                     Image(systemName: "pencil")
                                         .font(.system(size: 13, weight: .bold))
-                                    Text("Edit Business")
+                                    Text(String(localized: "business.button.edit"))
                                 }
                             }
                             .buttonStyle(CapsulePillButtonStyle(
@@ -127,6 +126,16 @@ struct BusinessView: View {
                         }
                         .padding(.top, 4)
 
+                        VStack(alignment: .leading, spacing: 10) {
+                            SectionHeader(title: String(localized: "business.section.legal"))
+                            VStack(spacing: 0) {
+                                legalRow(icon: "lock.shield.fill", color: Theme.accent, label: String(localized: "business.legal.privacy"), url: "https://www.termsfeed.com/live/38c9cb63-6bb5-49d8-a2e1-38f3e11dc297")
+                                Rectangle().fill(Theme.separator).frame(height: 1).padding(.leading, 56)
+                                legalRow(icon: "doc.text.fill", color: Theme.green, label: String(localized: "business.legal.terms"), url: "https://www.termsfeed.com/live/38c9cb63-6bb5-49d8-a2e1-38f3e11dc297")
+                            }
+                            .card(padding: 0)
+                        }
+
                         Color.clear.frame(height: 24)
                     }
                     .padding(.horizontal, 20)
@@ -134,9 +143,6 @@ struct BusinessView: View {
             }
             .sheet(isPresented: $showEdit) {
                 EditBusinessView()
-            }
-            .sheet(isPresented: $showPro) {
-                ProUpsellView()
             }
         }
     }
@@ -168,6 +174,33 @@ struct BusinessView: View {
     private func valueOrNone(_ s: String) -> String {
         s.trimmingCharacters(in: .whitespaces).isEmpty ? "None" : s
     }
+
+    private func legalRow(icon: String, color: Color, label: String, url: String) -> some View {
+        Button {
+            if let u = URL(string: url) { UIApplication.shared.open(u) }
+        } label: {
+            HStack(spacing: 12) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .fill(color.opacity(0.14))
+                        .frame(width: 30, height: 30)
+                    Image(systemName: icon)
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundColor(color)
+                }
+                Text(label)
+                    .font(.system(size: 15, weight: .medium))
+                    .foregroundColor(Theme.primaryText)
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundColor(Theme.mutedText)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 14)
+        }
+        .buttonStyle(.plain)
+    }
 }
 
 struct EditBusinessView: View {
@@ -183,27 +216,27 @@ struct EditBusinessView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Name") {
-                    TextField("Business name", text: $name)
+                Section(String(localized: "business.edit.section.name")) {
+                    TextField(String(localized: "business.edit.field.name"), text: $name)
                 }
-                Section("Contact") {
-                    TextField("Contact person", text: $contact)
-                    TextField("Phone", text: $phone)
+                Section(String(localized: "business.edit.section.contact")) {
+                    TextField(String(localized: "business.edit.field.contact"), text: $contact)
+                    TextField(String(localized: "business.info.phone"), text: $phone)
                         .keyboardType(.phonePad)
-                    TextField("E-mail", text: $email)
+                    TextField(String(localized: "business.info.email"), text: $email)
                         .keyboardType(.emailAddress)
                         .textInputAutocapitalization(.never)
-                    TextField("Address", text: $address)
+                    TextField(String(localized: "business.info.address"), text: $address)
                 }
             }
-            .navigationTitle("Edit Business")
+            .navigationTitle(String(localized: "business.edit.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Cancel") { dismiss() }
+                    Button(String(localized: "common.cancel")) { dismiss() }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Save") {
+                    Button(String(localized: "common.save")) {
                         var b = store.business
                         b.name = name.isEmpty ? "User" : name
                         b.contact = contact

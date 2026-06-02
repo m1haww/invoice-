@@ -16,10 +16,10 @@ struct Currency: Identifiable, Codable, Hashable {
 
         var title: String {
             switch self {
-            case .americas: return "AMERICAS"
-            case .asia: return "ASIAN CURRENCIES"
-            case .europe: return "EUROPEAN CURRENCIES"
-            case .other: return "OTHER"
+            case .americas: return String(localized: "currency.region.americas")
+            case .asia: return String(localized: "currency.region.asia")
+            case .europe: return String(localized: "currency.region.europe")
+            case .other: return String(localized: "currency.region.other")
             }
         }
     }
@@ -97,9 +97,9 @@ enum InvoiceStatus: String, Codable {
 
     var label: String {
         switch self {
-        case .unpaid: return "UNPAID"
-        case .paid: return "PAID"
-        case .overdue: return "OVERDUE"
+        case .unpaid: return String(localized: "status.unpaid")
+        case .paid: return String(localized: "status.paid")
+        case .overdue: return String(localized: "status.overdue")
         }
     }
 }

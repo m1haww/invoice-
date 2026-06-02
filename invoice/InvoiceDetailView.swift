@@ -18,7 +18,7 @@ struct InvoiceDetailView: View {
                 if let invoice {
                     content(invoice)
                 } else {
-                    Text("Invoice not found")
+                    Text(String(localized: "invoice.detail.notfound"))
                         .foregroundColor(Theme.secondaryText)
                 }
             }
@@ -40,9 +40,9 @@ struct InvoiceDetailView: View {
                 }
             }
         }
-        .alert("Delete invoice?", isPresented: $confirmDelete) {
-            Button("Cancel", role: .cancel) {}
-            Button("Delete", role: .destructive) {
+        .alert(String(localized: "invoice.detail.delete.title"), isPresented: $confirmDelete) {
+            Button(String(localized: "common.cancel"), role: .cancel) {}
+            Button(String(localized: "common.delete"), role: .destructive) {
                 if let inv = invoice {
                     store.delete(invoice: inv)
                     dismiss()
@@ -62,14 +62,18 @@ struct InvoiceDetailView: View {
 
         return VStack(spacing: 0) {
             HStack(spacing: 0) {
-                actionButton(icon: "square.and.arrow.up", label: "Share", tint: Theme.accent) {
+                actionButton(icon: "square.and.arrow.up", label: String(localized: "invoice.detail.action.share"), tint: Theme.accent) {
                     showShare = true
                 }
-                actionButton(icon: "printer", label: "Print", tint: Theme.primaryText) {}
-                actionButton(icon: "pencil", label: "Edit", tint: Theme.green) {
+                actionButton(icon: "printer", label: String(localized: "invoice.detail.action.print"), tint: Theme.primaryText) {}
+                actionButton(icon: "pencil", label: String(localized: "invoice.detail.action.edit"), tint: Theme.green) {
                     showEdit = true
                 }
-                actionButton(icon: inv.status == .paid ? "checkmark.seal.fill" : "checkmark.seal", label: inv.status == .paid ? "Paid" : "Mark Paid", tint: Theme.green) {
+                actionButton(
+                    icon: inv.status == .paid ? "checkmark.seal.fill" : "checkmark.seal",
+                    label: inv.status == .paid ? String(localized: "invoice.detail.action.paid") : String(localized: "invoice.detail.action.markpaid"),
+                    tint: Theme.green
+                ) {
                     markPaid(inv)
                 }
             }
@@ -98,7 +102,7 @@ struct InvoiceDetailView: View {
 
                     HStack(alignment: .top) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(store.business.name.isEmpty ? "User" : store.business.name)
+                            Text(store.business.name.isEmpty ? String(localized: "business.user.fallback") : store.business.name)
                                 .font(.system(size: 22, weight: .semibold, design: .rounded))
                             if !store.business.email.isEmpty {
                                 Text(store.business.email)
@@ -107,7 +111,7 @@ struct InvoiceDetailView: View {
                             }
                         }
                         Spacer()
-                        Text("INVOICE")
+                        Text(String(localized: "invoice.detail.header"))
                             .font(.system(size: 18, weight: .heavy))
                             .tracking(2)
                             .foregroundColor(Theme.green)
@@ -115,7 +119,7 @@ struct InvoiceDetailView: View {
 
                     HStack(alignment: .top) {
                         VStack(alignment: .leading, spacing: 4) {
-                            Text("Bill To")
+                            Text(String(localized: "invoice.detail.billto"))
                                 .font(.system(size: 11, weight: .bold))
                                 .tracking(0.6)
                                 .foregroundColor(Theme.secondaryText)
@@ -130,13 +134,13 @@ struct InvoiceDetailView: View {
                         }
                         Spacer()
                         VStack(alignment: .trailing, spacing: 4) {
-                            Text("Invoice #")
+                            Text(String(localized: "invoice.detail.number"))
                                 .font(.system(size: 11, weight: .bold))
                                 .tracking(0.6)
                                 .foregroundColor(Theme.secondaryText)
                             Text("#\(inv.number)")
                                 .font(.system(size: 14, weight: .semibold))
-                            Text("Issued \(inv.issued.slashDate)")
+                            Text(String(format: String(localized: "invoice.detail.issued"), inv.issued.slashDate))
                                 .font(.system(size: 12))
                                 .foregroundColor(Theme.mutedText)
                         }
@@ -147,11 +151,11 @@ struct InvoiceDetailView: View {
 
                     HStack {
                         Text("#").frame(width: 18, alignment: .leading)
-                        Text("Description")
+                        Text(String(localized: "invoice.detail.col.description"))
                         Spacer()
-                        Text("Price").frame(width: 70, alignment: .trailing)
-                        Text("QTY").frame(width: 36, alignment: .trailing)
-                        Text("Amount").frame(width: 90, alignment: .trailing)
+                        Text(String(localized: "invoice.detail.col.price")).frame(width: 70, alignment: .trailing)
+                        Text(String(localized: "invoice.detail.col.qty")).frame(width: 36, alignment: .trailing)
+                        Text(String(localized: "invoice.detail.col.amount")).frame(width: 90, alignment: .trailing)
                     }
                     .font(.system(size: 10, weight: .bold))
                     .tracking(0.5)
@@ -184,17 +188,17 @@ struct InvoiceDetailView: View {
                     Rectangle().fill(Theme.separator).frame(height: 1)
 
                     VStack(spacing: 8) {
-                        summaryLine(label: "Subtotal", value: inv.subtotal.formattedCurrency(currency.symbol))
+                        summaryLine(label: String(localized: "invoice.detail.subtotal"), value: inv.subtotal.formattedCurrency(currency.symbol))
                         if inv.discount > 0 {
-                            summaryLine(label: "Discount", value: "−" + inv.discount.formattedCurrency(currency.symbol), valueColor: Theme.danger)
+                            summaryLine(label: String(localized: "invoice.detail.discount"), value: "−" + inv.discount.formattedCurrency(currency.symbol), valueColor: Theme.danger)
                         }
                         if inv.tax > 0 {
-                            summaryLine(label: "Tax (\(inv.tax.trimmedString)%)", value: (inv.subtotal - inv.discount > 0 ? (inv.subtotal - inv.discount) * inv.tax / 100 : 0).formattedCurrency(currency.symbol))
+                            summaryLine(label: String(format: String(localized: "invoice.detail.tax"), inv.tax.trimmedString), value: (inv.subtotal - inv.discount > 0 ? (inv.subtotal - inv.discount) * inv.tax / 100 : 0).formattedCurrency(currency.symbol))
                         }
                     }
 
                     HStack {
-                        Text("Total")
+                        Text(String(localized: "invoice.detail.total"))
                             .font(.system(size: 18, weight: .heavy, design: .rounded))
                         Spacer()
                         Text(inv.total.formattedCurrency(currency.symbol))
@@ -225,7 +229,7 @@ struct InvoiceDetailView: View {
                 HStack(spacing: 10) {
                     Image(systemName: "paperplane.fill")
                         .font(.system(size: 14, weight: .bold))
-                    Text("Send Invoice")
+                    Text(String(localized: "invoice.detail.send"))
                 }
             }
             .buttonStyle(GreenPillButtonStyle())

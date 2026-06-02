@@ -1,0 +1,184 @@
+/* Localizable.strings — 简体中文 */
+
+// MARK: - Common
+"common.cancel" = "取消";
+"common.save" = "保存";
+"common.done" = "完成";
+"common.clear" = "清除";
+"common.none" = "无";
+"common.ok" = "好";
+"common.delete" = "删除";
+
+// MARK: - Tab Bar
+"tab.invoices" = "发票";
+"tab.clients" = "客户";
+"tab.currency" = "货币";
+"tab.business" = "商业";
+
+// MARK: - Onboarding
+"onboarding.slide1.title" = "创建专业发票";
+"onboarding.slide1.subtitle" = "使用我们专为小型企业设计的发票制作工具，几秒钟内即可生成精美发票。";
+"onboarding.slide2.title" = "管理您的客户";
+"onboarding.slide2.subtitle" = "在一个井然有序的地方记录所有客户及其联系信息。";
+"onboarding.slide3.title" = "追踪您的业务";
+"onboarding.slide3.subtitle" = "监控收入、追踪付款，并通过详细洞察实现业务增长。";
+"onboarding.button.next" = "下一步";
+"onboarding.button.getstarted" = "开始使用";
+"onboarding.button.skip" = "跳过";
+
+// MARK: - Invoices List
+"invoices.title" = "发票";
+"invoices.count" = "共 %lld 张";
+"invoices.stat.paid" = "已付款";
+"invoices.stat.unpaid" = "未付款";
+"invoices.empty.title" = "暂无发票";
+"invoices.empty.subtitle" = "点击'创建发票'开始使用。";
+"invoices.button.create" = "创建发票";
+
+// MARK: - Invoice Detail
+"invoice.detail.notfound" = "未找到发票";
+"invoice.detail.delete.title" = "删除发票？";
+"invoice.detail.action.share" = "分享";
+"invoice.detail.action.print" = "打印";
+"invoice.detail.action.edit" = "编辑";
+"invoice.detail.action.markpaid" = "标记已付";
+"invoice.detail.action.paid" = "已付款";
+"invoice.detail.header" = "发票";
+"invoice.detail.billto" = "账单寄至";
+"invoice.detail.number" = "发票编号";
+"invoice.detail.issued" = "开具于 %@";
+"invoice.detail.col.description" = "描述";
+"invoice.detail.col.price" = "单价";
+"invoice.detail.col.qty" = "数量";
+"invoice.detail.col.amount" = "金额";
+"invoice.detail.subtotal" = "小计";
+"invoice.detail.discount" = "折扣";
+"invoice.detail.tax" = "税率（%@%%）";
+"invoice.detail.total" = "合计";
+"invoice.detail.send" = "发送发票";
+
+// MARK: - Create / Edit Invoice
+"invoice.edit.section.info" = "发票信息";
+"invoice.edit.section.items" = "项目";
+"invoice.edit.section.summary" = "汇总";
+"invoice.edit.field.number" = "编号";
+"invoice.edit.field.issued" = "开票日期";
+"invoice.edit.field.due" = "到期日";
+"invoice.edit.field.due.none" = "无到期日";
+"invoice.edit.field.currency" = "货币";
+"invoice.edit.field.client" = "客户";
+"invoice.edit.field.client.unknown" = "未知";
+"invoice.edit.field.subtotal" = "小计";
+"invoice.edit.field.discount" = "折扣";
+"invoice.edit.field.tax" = "税率";
+"invoice.edit.field.total" = "合计";
+"invoice.edit.button.additem" = "添加新项目";
+"invoice.edit.button.create" = "创建发票";
+"invoice.edit.button.save" = "保存发票";
+"invoice.edit.title.new" = "新建发票";
+"invoice.edit.title.edit" = "编辑发票";
+
+// MARK: - Item Editor
+"item.editor.title.new" = "新建项目";
+"item.editor.title.edit" = "编辑项目";
+"item.editor.field.description" = "描述";
+"item.editor.field.quantity" = "数量";
+"item.editor.field.price" = "单价";
+"item.editor.button.delete" = "删除项目";
+
+// MARK: - Invoice Status
+"status.unpaid" = "未付款";
+"status.paid" = "已付款";
+"status.overdue" = "已逾期";
+
+// MARK: - Clients
+"clients.title" = "客户";
+"clients.count" = "共 %lld 位";
+"clients.search.placeholder" = "搜索客户...";
+"clients.empty.title" = "暂无客户";
+"clients.empty.subtitle" = "点击 + 添加第一位客户。";
+"clients.nomatches.title" = "无匹配结果";
+"clients.nomatches.subtitle" = "请尝试其他名称。";
+"clients.form.section.name" = "姓名";
+"clients.form.section.contact" = "联系方式";
+"clients.form.field.name" = "客户姓名";
+"clients.form.field.email" = "邮箱";
+"clients.form.field.phone" = "电话";
+"clients.form.field.address" = "地址";
+"clients.form.button.delete" = "删除客户";
+"clients.title.new" = "新建客户";
+"clients.title.edit" = "编辑客户";
+
+// MARK: - Client Picker
+"client.picker.title" = "客户";
+
+// MARK: - Currency
+"currency.title" = "货币";
+"currency.subtitle" = "支持全球 %lld 种货币";
+"currency.search.placeholder" = "搜索货币...";
+"currency.picker.title" = "货币";
+"currency.region.americas" = "美洲";
+"currency.region.asia" = "亚洲货币";
+"currency.region.europe" = "欧洲货币";
+"currency.region.other" = "其他";
+
+// MARK: - Business
+"business.title" = "商业";
+"business.user.fallback" = "用户";
+"business.unlock.title" = "解锁全部潜能";
+"business.unlock.subtitle" = "专业功能与无限发票";
+"business.section.info" = "商业信息";
+"business.info.contact" = "联系人";
+"business.info.phone" = "电话";
+"business.info.email" = "电子邮件";
+"business.info.address" = "地址";
+"business.info.subscription" = "订阅";
+"business.info.subscription.pro" = "专业版";
+"business.info.subscription.free" = "免费版";
+"business.button.edit" = "编辑商业信息";
+"business.section.legal" = "法律条款";
+"business.legal.privacy" = "隐私政策";
+"business.legal.terms" = "使用条款";
+"business.edit.title" = "编辑商业信息";
+"business.edit.section.name" = "名称";
+"business.edit.section.contact" = "联系方式";
+"business.edit.field.name" = "商业名称";
+"business.edit.field.contact" = "联系人";
+"business.edit.field.phone" = "电话";
+"business.edit.field.email" = "电子邮件";
+"business.edit.field.address" = "地址";
+
+// MARK: - Subscription / Paywall
+"subscription.error.title" = "出现错误";
+"subscription.button.restore" = "恢复购买";
+"subscription.hero.title" = "选择您的方案";
+"subscription.hero.subtitle" = "解锁无限开票功能，\n用 Invoicer Pro 发展您的业务。";
+"subscription.feature.invoices.title" = "无限发票与客户";
+"subscription.feature.invoices.subtitle" = "无上限 — 随业务增长无限开票";
+"subscription.feature.currencies.title" = "支持 27 种货币开票";
+"subscription.feature.currencies.subtitle" = "向全球任何地方的客户收款";
+"subscription.feature.templates.title" = "品牌专业模板";
+"subscription.feature.templates.subtitle" = "添加徽标并导出精美 PDF";
+"subscription.feature.tracking.title" = "付款追踪";
+"subscription.feature.tracking.subtitle" = "随时掌握已付、待付和逾期状态";
+"subscription.plan.trial.title" = "3 天免费试用";
+"subscription.plan.trial.badge" = "免费 3 天";
+"subscription.plan.trial.subtitle" = "之后 %@/周 · 随时取消";
+"subscription.plan.weekly.title" = "按周订阅";
+"subscription.plan.weekly.subtitle" = "立即获得完整访问权限";
+"subscription.plan.period" = "每周";
+"subscription.plan.popular" = "最受欢迎";
+"subscription.button.trial" = "免费试用 3 天 →";
+"subscription.button.subscribe" = "立即订阅 →";
+"subscription.footer.legal.trial" = "免费 3 天，之后 %@/周。随时取消。";
+"subscription.footer.legal.weekly" = "%@/周。随时取消。";
+"subscription.footer.restore" = "恢复购买";
+"subscription.footer.terms" = "使用条款";
+"subscription.footer.privacy" = "隐私政策";
+
+// MARK: - Input Sheets
+"sheet.invoicenumber.title" = "发票编号";
+"sheet.discount.title" = "折扣";
+"sheet.tax.title" = "税率";
+"sheet.issued.title" = "开票日期";
+"sheet.due.title" = "到期日";

@@ -1,0 +1,184 @@
+/* Localizable.strings — Русский */
+
+// MARK: - Common
+"common.cancel" = "Отмена";
+"common.save" = "Сохранить";
+"common.done" = "Готово";
+"common.clear" = "Очистить";
+"common.none" = "Нет";
+"common.ok" = "ОК";
+"common.delete" = "Удалить";
+
+// MARK: - Tab Bar
+"tab.invoices" = "Счета";
+"tab.clients" = "Клиенты";
+"tab.currency" = "Валюта";
+"tab.business" = "Бизнес";
+
+// MARK: - Onboarding
+"onboarding.slide1.title" = "Создавайте профессиональные счета";
+"onboarding.slide1.subtitle" = "Создавайте красивые счета за секунды с помощью нашего удобного инструмента для малого бизнеса.";
+"onboarding.slide2.title" = "Управляйте клиентами";
+"onboarding.slide2.subtitle" = "Храните информацию обо всех клиентах и их контактные данные в одном удобном месте.";
+"onboarding.slide3.title" = "Следите за бизнесом";
+"onboarding.slide3.subtitle" = "Отслеживайте доходы, контролируйте платежи и развивайте бизнес с подробной аналитикой.";
+"onboarding.button.next" = "Далее";
+"onboarding.button.getstarted" = "Начать";
+"onboarding.button.skip" = "Пропустить";
+
+// MARK: - Invoices List
+"invoices.title" = "Счета";
+"invoices.count" = "Всего: %lld";
+"invoices.stat.paid" = "Оплачено";
+"invoices.stat.unpaid" = "Не оплачено";
+"invoices.empty.title" = "Счетов пока нет";
+"invoices.empty.subtitle" = "Нажмите «Создать счёт», чтобы начать.";
+"invoices.button.create" = "Создать счёт";
+
+// MARK: - Invoice Detail
+"invoice.detail.notfound" = "Счёт не найден";
+"invoice.detail.delete.title" = "Удалить счёт?";
+"invoice.detail.action.share" = "Поделиться";
+"invoice.detail.action.print" = "Печать";
+"invoice.detail.action.edit" = "Изменить";
+"invoice.detail.action.markpaid" = "Отметить оплаченным";
+"invoice.detail.action.paid" = "Оплачено";
+"invoice.detail.header" = "СЧЁТ";
+"invoice.detail.billto" = "Получатель";
+"invoice.detail.number" = "Счёт №";
+"invoice.detail.issued" = "Выставлен %@";
+"invoice.detail.col.description" = "Описание";
+"invoice.detail.col.price" = "Цена";
+"invoice.detail.col.qty" = "Кол-во";
+"invoice.detail.col.amount" = "Сумма";
+"invoice.detail.subtotal" = "Итого без налога";
+"invoice.detail.discount" = "Скидка";
+"invoice.detail.tax" = "Налог (%@%%)";
+"invoice.detail.total" = "Итого";
+"invoice.detail.send" = "Отправить счёт";
+
+// MARK: - Create / Edit Invoice
+"invoice.edit.section.info" = "ИНФОРМАЦИЯ О СЧЁТЕ";
+"invoice.edit.section.items" = "ПОЗИЦИИ";
+"invoice.edit.section.summary" = "ИТОГИ";
+"invoice.edit.field.number" = "Номер";
+"invoice.edit.field.issued" = "Дата выставления";
+"invoice.edit.field.due" = "Срок оплаты";
+"invoice.edit.field.due.none" = "Без срока оплаты";
+"invoice.edit.field.currency" = "Валюта";
+"invoice.edit.field.client" = "Клиент";
+"invoice.edit.field.client.unknown" = "Неизвестно";
+"invoice.edit.field.subtotal" = "Итого без налога";
+"invoice.edit.field.discount" = "Скидка";
+"invoice.edit.field.tax" = "Налог";
+"invoice.edit.field.total" = "Итого";
+"invoice.edit.button.additem" = "Добавить позицию";
+"invoice.edit.button.create" = "Создать счёт";
+"invoice.edit.button.save" = "Сохранить счёт";
+"invoice.edit.title.new" = "Новый счёт";
+"invoice.edit.title.edit" = "Редактировать счёт";
+
+// MARK: - Item Editor
+"item.editor.title.new" = "Новая позиция";
+"item.editor.title.edit" = "Редактировать позицию";
+"item.editor.field.description" = "Описание";
+"item.editor.field.quantity" = "Количество";
+"item.editor.field.price" = "Цена";
+"item.editor.button.delete" = "Удалить позицию";
+
+// MARK: - Invoice Status
+"status.unpaid" = "НЕ ОПЛАЧЕНО";
+"status.paid" = "ОПЛАЧЕНО";
+"status.overdue" = "ПРОСРОЧЕНО";
+
+// MARK: - Clients
+"clients.title" = "Клиенты";
+"clients.count" = "Всего: %lld";
+"clients.search.placeholder" = "Поиск клиентов...";
+"clients.empty.title" = "Клиентов пока нет";
+"clients.empty.subtitle" = "Нажмите +, чтобы добавить первого клиента.";
+"clients.nomatches.title" = "Ничего не найдено";
+"clients.nomatches.subtitle" = "Попробуйте другое имя.";
+"clients.form.section.name" = "Имя";
+"clients.form.section.contact" = "Контакты";
+"clients.form.field.name" = "Имя клиента";
+"clients.form.field.email" = "Email";
+"clients.form.field.phone" = "Телефон";
+"clients.form.field.address" = "Адрес";
+"clients.form.button.delete" = "Удалить клиента";
+"clients.title.new" = "Новый клиент";
+"clients.title.edit" = "Редактировать клиента";
+
+// MARK: - Client Picker
+"client.picker.title" = "Клиент";
+
+// MARK: - Currency
+"currency.title" = "Валюты";
+"currency.subtitle" = "%lld валют по всему миру";
+"currency.search.placeholder" = "Поиск валют...";
+"currency.picker.title" = "Валюта";
+"currency.region.americas" = "АМЕРИКА";
+"currency.region.asia" = "АЗИАТСКИЕ ВАЛЮТЫ";
+"currency.region.europe" = "ЕВРОПЕЙСКИЕ ВАЛЮТЫ";
+"currency.region.other" = "ПРОЧИЕ";
+
+// MARK: - Business
+"business.title" = "Бизнес";
+"business.user.fallback" = "Пользователь";
+"business.unlock.title" = "Раскройте весь потенциал";
+"business.unlock.subtitle" = "Профессиональные функции и безлимитные счета";
+"business.section.info" = "ДАННЫЕ БИЗНЕСА";
+"business.info.contact" = "Контакт";
+"business.info.phone" = "Телефон";
+"business.info.email" = "E-mail";
+"business.info.address" = "Адрес";
+"business.info.subscription" = "Подписка";
+"business.info.subscription.pro" = "Pro";
+"business.info.subscription.free" = "Бесплатно";
+"business.button.edit" = "Редактировать бизнес";
+"business.section.legal" = "ПРАВОВАЯ ИНФОРМАЦИЯ";
+"business.legal.privacy" = "Политика конфиденциальности";
+"business.legal.terms" = "Условия использования";
+"business.edit.title" = "Редактировать бизнес";
+"business.edit.section.name" = "Название";
+"business.edit.section.contact" = "Контакты";
+"business.edit.field.name" = "Название бизнеса";
+"business.edit.field.contact" = "Контактное лицо";
+"business.edit.field.phone" = "Телефон";
+"business.edit.field.email" = "E-mail";
+"business.edit.field.address" = "Адрес";
+
+// MARK: - Subscription / Paywall
+"subscription.error.title" = "Что-то пошло не так";
+"subscription.button.restore" = "Восстановить";
+"subscription.hero.title" = "Выберите тариф";
+"subscription.hero.subtitle" = "Откройте безлимитное выставление счетов\nи развивайте бизнес с Invoicer Pro.";
+"subscription.feature.invoices.title" = "Безлимитные счета и клиенты";
+"subscription.feature.invoices.subtitle" = "Без ограничений — выставляйте счета по мере роста";
+"subscription.feature.currencies.title" = "Счета в 27 валютах";
+"subscription.feature.currencies.subtitle" = "Выставляйте счета клиентам по всему миру";
+"subscription.feature.templates.title" = "Фирменные шаблоны Pro";
+"subscription.feature.templates.subtitle" = "Добавьте логотип и экспортируйте красивые PDF";
+"subscription.feature.tracking.title" = "Отслеживание платежей";
+"subscription.feature.tracking.subtitle" = "Знайте, что оплачено, ожидается и просрочено";
+"subscription.plan.trial.title" = "3 дня бесплатно";
+"subscription.plan.trial.badge" = "3 ДНЯ БЕСПЛАТНО";
+"subscription.plan.trial.subtitle" = "Затем %@/нед. · отмена в любое время";
+"subscription.plan.weekly.title" = "Недельный план";
+"subscription.plan.weekly.subtitle" = "Полный доступ, оплата сразу";
+"subscription.plan.period" = "в неделю";
+"subscription.plan.popular" = "ПОПУЛЯРНЫЙ";
+"subscription.button.trial" = "3 дня бесплатно →";
+"subscription.button.subscribe" = "Подписаться →";
+"subscription.footer.legal.trial" = "3 дня бесплатно, затем %@/нед. Отмена в любое время.";
+"subscription.footer.legal.weekly" = "%@/нед. Отмена в любое время.";
+"subscription.footer.restore" = "Восстановить покупки";
+"subscription.footer.terms" = "Условия";
+"subscription.footer.privacy" = "Конфиденциальность";
+
+// MARK: - Input Sheets
+"sheet.invoicenumber.title" = "Номер счёта";
+"sheet.discount.title" = "Скидка";
+"sheet.tax.title" = "Налог";
+"sheet.issued.title" = "Дата выставления";
+"sheet.due.title" = "Срок оплаты";

@@ -42,12 +42,16 @@ struct InvoicesListView: View {
                 }
 
                 Button {
-                    showCreate = true
+                    if store.business.isPro {
+                        showCreate = true
+                    } else {
+                        store.showPaywall = true
+                    }
                 } label: {
                     HStack(spacing: 8) {
                         Image(systemName: "plus")
                             .font(.system(size: 14, weight: .bold))
-                        Text("Create Invoice")
+                        Text(String(localized: "invoices.button.create"))
                     }
                 }
                 .buttonStyle(CapsulePillButtonStyle(
@@ -68,10 +72,10 @@ struct InvoicesListView: View {
     private var header: some View {
         HStack(alignment: .center) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("Invoices")
+                Text(String(localized: "invoices.title"))
                     .font(.system(size: 34, weight: .bold, design: .rounded))
                     .foregroundColor(Theme.primaryText)
-                Text("\(store.invoices.count) total")
+                Text(String(format: String(localized: "invoices.count"), store.invoices.count))
                     .font(.system(size: 13))
                     .foregroundColor(Theme.secondaryText)
             }
@@ -83,13 +87,13 @@ struct InvoicesListView: View {
         HStack(spacing: 14) {
             statTile(
                 icon: "checkmark.seal.fill",
-                title: "Paid",
+                title: String(localized: "invoices.stat.paid"),
                 value: "\(store.invoices.filter { $0.status == .paid }.count)",
                 tint: Theme.green
             )
             statTile(
                 icon: "clock.fill",
-                title: "Unpaid",
+                title: String(localized: "invoices.stat.unpaid"),
                 value: "\(store.invoices.filter { $0.status == .unpaid }.count)",
                 tint: Theme.warning
             )
@@ -133,10 +137,10 @@ struct InvoicesListView: View {
                     .font(.system(size: 36, weight: .light))
                     .foregroundColor(Theme.green)
             }
-            Text("No invoices yet")
+            Text(String(localized: "invoices.empty.title"))
                 .font(.system(size: 17, weight: .semibold, design: .rounded))
                 .foregroundColor(Theme.primaryText)
-            Text("Tap Create Invoice to get started.")
+            Text(String(localized: "invoices.empty.subtitle"))
                 .font(.system(size: 14))
                 .foregroundColor(Theme.secondaryText)
         }

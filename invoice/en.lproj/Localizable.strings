@@ -1,0 +1,184 @@
+/* Localizable.strings — English */
+
+// MARK: - Common
+"common.cancel" = "Cancel";
+"common.save" = "Save";
+"common.done" = "Done";
+"common.clear" = "Clear";
+"common.none" = "None";
+"common.ok" = "OK";
+"common.delete" = "Delete";
+
+// MARK: - Tab Bar
+"tab.invoices" = "Invoices";
+"tab.clients" = "Clients";
+"tab.currency" = "Currency";
+"tab.business" = "Business";
+
+// MARK: - Onboarding
+"onboarding.slide1.title" = "Create Professional Invoices";
+"onboarding.slide1.subtitle" = "Build beautiful invoices in seconds with our easy-to-use invoice maker designed for small businesses.";
+"onboarding.slide2.title" = "Manage Your Clients";
+"onboarding.slide2.subtitle" = "Keep track of all your clients and their contact information in one organized place.";
+"onboarding.slide3.title" = "Track Your Business";
+"onboarding.slide3.subtitle" = "Monitor your revenue, track payments, and grow your business with detailed insights.";
+"onboarding.button.next" = "Next";
+"onboarding.button.getstarted" = "Get Started";
+"onboarding.button.skip" = "Skip";
+
+// MARK: - Invoices List
+"invoices.title" = "Invoices";
+"invoices.count" = "%lld total";
+"invoices.stat.paid" = "Paid";
+"invoices.stat.unpaid" = "Unpaid";
+"invoices.empty.title" = "No invoices yet";
+"invoices.empty.subtitle" = "Tap Create Invoice to get started.";
+"invoices.button.create" = "Create Invoice";
+
+// MARK: - Invoice Detail
+"invoice.detail.notfound" = "Invoice not found";
+"invoice.detail.delete.title" = "Delete invoice?";
+"invoice.detail.action.share" = "Share";
+"invoice.detail.action.print" = "Print";
+"invoice.detail.action.edit" = "Edit";
+"invoice.detail.action.markpaid" = "Mark Paid";
+"invoice.detail.action.paid" = "Paid";
+"invoice.detail.header" = "INVOICE";
+"invoice.detail.billto" = "Bill To";
+"invoice.detail.number" = "Invoice #";
+"invoice.detail.issued" = "Issued %@";
+"invoice.detail.col.description" = "Description";
+"invoice.detail.col.price" = "Price";
+"invoice.detail.col.qty" = "QTY";
+"invoice.detail.col.amount" = "Amount";
+"invoice.detail.subtotal" = "Subtotal";
+"invoice.detail.discount" = "Discount";
+"invoice.detail.tax" = "Tax (%@%%)";
+"invoice.detail.total" = "Total";
+"invoice.detail.send" = "Send Invoice";
+
+// MARK: - Create / Edit Invoice
+"invoice.edit.section.info" = "INVOICE INFO";
+"invoice.edit.section.items" = "ITEMS";
+"invoice.edit.section.summary" = "SUMMARY";
+"invoice.edit.field.number" = "Number";
+"invoice.edit.field.issued" = "Issued";
+"invoice.edit.field.due" = "Due";
+"invoice.edit.field.due.none" = "No Due Date";
+"invoice.edit.field.currency" = "Currency";
+"invoice.edit.field.client" = "Client";
+"invoice.edit.field.client.unknown" = "Unknown";
+"invoice.edit.field.subtotal" = "Subtotal";
+"invoice.edit.field.discount" = "Discount";
+"invoice.edit.field.tax" = "Tax";
+"invoice.edit.field.total" = "Total";
+"invoice.edit.button.additem" = "Add new Item";
+"invoice.edit.button.create" = "Create Invoice";
+"invoice.edit.button.save" = "Save Invoice";
+"invoice.edit.title.new" = "New Invoice";
+"invoice.edit.title.edit" = "Edit Invoice";
+
+// MARK: - Item Editor
+"item.editor.title.new" = "New Item";
+"item.editor.title.edit" = "Edit Item";
+"item.editor.field.description" = "Description";
+"item.editor.field.quantity" = "Quantity";
+"item.editor.field.price" = "Price";
+"item.editor.button.delete" = "Delete Item";
+
+// MARK: - Invoice Status
+"status.unpaid" = "UNPAID";
+"status.paid" = "PAID";
+"status.overdue" = "OVERDUE";
+
+// MARK: - Clients
+"clients.title" = "Clients";
+"clients.count" = "%lld total";
+"clients.search.placeholder" = "Search clients...";
+"clients.empty.title" = "No clients yet";
+"clients.empty.subtitle" = "Tap + to add your first client.";
+"clients.nomatches.title" = "No matches";
+"clients.nomatches.subtitle" = "Try a different name.";
+"clients.form.section.name" = "Name";
+"clients.form.section.contact" = "Contact";
+"clients.form.field.name" = "Client name";
+"clients.form.field.email" = "Email";
+"clients.form.field.phone" = "Phone";
+"clients.form.field.address" = "Address";
+"clients.form.button.delete" = "Delete Client";
+"clients.title.new" = "New Client";
+"clients.title.edit" = "Edit Client";
+
+// MARK: - Client Picker
+"client.picker.title" = "Client";
+
+// MARK: - Currency
+"currency.title" = "Currencies";
+"currency.subtitle" = "%lld supported worldwide";
+"currency.search.placeholder" = "Search currencies...";
+"currency.picker.title" = "Currency";
+"currency.region.americas" = "AMERICAS";
+"currency.region.asia" = "ASIAN CURRENCIES";
+"currency.region.europe" = "EUROPEAN CURRENCIES";
+"currency.region.other" = "OTHER";
+
+// MARK: - Business
+"business.title" = "Business";
+"business.user.fallback" = "User";
+"business.unlock.title" = "Unlock full potential";
+"business.unlock.subtitle" = "Pro features and unlimited invoices";
+"business.section.info" = "BUSINESS INFO";
+"business.info.contact" = "Contact";
+"business.info.phone" = "Phone";
+"business.info.email" = "E-mail";
+"business.info.address" = "Address";
+"business.info.subscription" = "Subscription";
+"business.info.subscription.pro" = "Pro";
+"business.info.subscription.free" = "Free";
+"business.button.edit" = "Edit Business";
+"business.section.legal" = "LEGAL";
+"business.legal.privacy" = "Privacy Policy";
+"business.legal.terms" = "Terms of Use";
+"business.edit.title" = "Edit Business";
+"business.edit.section.name" = "Name";
+"business.edit.section.contact" = "Contact";
+"business.edit.field.name" = "Business name";
+"business.edit.field.contact" = "Contact person";
+"business.edit.field.phone" = "Phone";
+"business.edit.field.email" = "E-mail";
+"business.edit.field.address" = "Address";
+
+// MARK: - Subscription / Paywall
+"subscription.error.title" = "Something went wrong";
+"subscription.button.restore" = "Restore";
+"subscription.hero.title" = "Choose Your Plan";
+"subscription.hero.subtitle" = "Unlock unlimited invoicing and grow your\nbusiness with Invoicer Pro.";
+"subscription.feature.invoices.title" = "Unlimited Invoices & Clients";
+"subscription.feature.invoices.subtitle" = "No caps — Invoice as much as you grow";
+"subscription.feature.currencies.title" = "Invoice in 27 Currencies";
+"subscription.feature.currencies.subtitle" = "Bill clients anywhere in the world";
+"subscription.feature.templates.title" = "Branded Pro Templates";
+"subscription.feature.templates.subtitle" = "Add your logo & export polished PDFs";
+"subscription.feature.tracking.title" = "Payment Tracking";
+"subscription.feature.tracking.subtitle" = "Know what's paid, due, and overdue";
+"subscription.plan.trial.title" = "3-Day Free Trial";
+"subscription.plan.trial.badge" = "FREE FOR 3 DAYS";
+"subscription.plan.trial.subtitle" = "Then %@/week · cancel anytime";
+"subscription.plan.weekly.title" = "Weekly Plan";
+"subscription.plan.weekly.subtitle" = "Full access, billed immediately";
+"subscription.plan.period" = "per week";
+"subscription.plan.popular" = "MOST POPULAR";
+"subscription.button.trial" = "3 Days For Free →";
+"subscription.button.subscribe" = "Subscribe Now →";
+"subscription.footer.legal.trial" = "3 days free, then %@/week. Cancel anytime.";
+"subscription.footer.legal.weekly" = "%@/week. Cancel anytime.";
+"subscription.footer.restore" = "Restore Purchases";
+"subscription.footer.terms" = "Terms";
+"subscription.footer.privacy" = "Privacy";
+
+// MARK: - Input Sheets
+"sheet.invoicenumber.title" = "Invoice Number";
+"sheet.discount.title" = "Discount";
+"sheet.tax.title" = "Tax";
+"sheet.issued.title" = "Issued";
+"sheet.due.title" = "Due";

@@ -1,4 +1,5 @@
 import SwiftUI
+import RevenueCatUI
 
 struct ContentView: View {
     @StateObject private var store = AppStore()
@@ -12,9 +13,24 @@ struct ContentView: View {
             }
         }
         .environmentObject(store)
+        .onAppear {
+            store.checkSubscriptionStatus()
+        }
+        .fullScreenCover(isPresented: $store.showPaywall) {
+            if store.hasExpiredTrial {
+                SubscriptionView()
+                    .environmentObject(store)
+            } else {
+                PaywallView()
+                    .onPurchaseCompleted { customerInfo in
+                        store.checkSubscriptionStatus()
+                        if store.business.isPro { store.showPaywall = false }
+                    }
+                    .onRestoreCompleted { customerInfo in
+                        store.checkSubscriptionStatus()
+                        if store.business.isPro { store.showPaywall = false }
+                    }
+            }
+        }
     }
-}
-
-#Preview {
-    ContentView()
 }
